@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CebraspePremium — Dashboard de Questões</title>
+  <meta name="description" content="Plataforma premium de resolução de questões CEBRASPE para vestibulares e concursos. Estude com eficiência." />
+  
+  <!-- Tipografia: Inter (Corpo) e Playfair Display (Títulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-left">
+        <svg class="brand-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        <span class="brand-name">CebraspePremium</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" aria-label="Notificações">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="profile-btn">
+          <div class="avatar">G</div>
+          <span class="profile-name">Guilherme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- ================= SIDEBAR (DESKTOP) ================= -->
+    <aside class="sidebar desktop-only">
+      <nav class="nav-menu">
+        <button class="nav-pill active" data-target="home">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Início
+        </button>
+        <button class="nav-pill" data-target="provas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          Dias de Prova
+        </button>
+        <button class="nav-pill" data-target="ranking">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          Ranking
+        </button>
+        <button class="nav-pill" data-target="ofensiva" id="navOfensiva">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Ofensiva
+        </button>
+        <button class="nav-pill" data-target="analises" id="navAnalises">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-5"/></svg>
+          Análises
+        </button>
+        <button class="nav-pill" data-target="simulados" id="navSimulados">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+          Simulados
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">Olá, Guilherme 👋</h1>
+        <p class="page-subtitle">Sua jornada de estudos focada e limpa.</p>
+      </div>
+
+      <!-- Grid Dinâmico — gerado pelo JS -->
+      <div class="dashboard-grid" id="dashboardGrid">
+        <!-- Cards gerados dinamicamente -->
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= MOBILE NAV ================= -->
+  <nav class="mobile-nav mobile-only">
+    <button class="nav-pill active" data-target="home">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Início</span>
+    </button>
+    <button class="nav-pill" data-target="provas">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+      <span>Provas</span>
+    </button>
+    <button class="nav-pill" data-target="ranking">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      <span>Ranking</span>
+    </button>
+    <button class="nav-pill" data-target="analises">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 4 4 5-5"/></svg>
+      <span>Análises</span>
+    </button>
+    <button class="nav-pill" data-target="simulados">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>Simulados</span>
+    </button>
+    <button class="nav-pill" data-target="ofensiva" id="navOfensivaMobile">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span>Ofensiva</span>
+    </button>
+  </nav>
+
+  <!-- ================= QUESTION VIEWER (FULL SCREEN) ================= -->
+  <div class="question-overlay" id="questionOverlay">
+    
+    <!-- Header -->
+    <div class="question-header">
+      <div class="question-header-left">
+        <span id="questionHeaderTitle" class="question-header-title">Língua Portuguesa</span>
+        <span id="questionHeaderSubtitle" class="question-header-subtitle">10 questões</span>
+      </div>
+      <div class="question-header-right">
+        <button class="header-action-btn" id="minimizeQuizBtn" aria-label="Minimizar" title="Minimizar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="header-action-btn close-btn" id="closeQuizBtn" aria-label="Fechar" title="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="question-progress-bar">
+      <div class="question-progress-fill" id="progressFill" style="width: 0%;"></div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="question-content-area">
+      <div class="question-content-wrapper" id="questionContentWrapper">
+        <!-- Question card is rendered here by JS -->
+      </div>
+    </div>
+
+    <!-- Navigation Footer -->
+    <div class="question-footer">
+      <div id="questionCounter" class="question-counter">Questão <strong>1</strong> de <strong>10</strong></div>
+      <div class="question-nav-group">
+        <button class="btn-nav prev" id="prevBtn" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          Anterior
+        </button>
+        <button class="btn-nav next" id="nextBtn">
+          Próxima
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimized Indicator -->
+  <div class="minimized-indicator" id="minimizedIndicator">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    Retomar questão
+  </div>
+
+  <!-- ================= STREAK / OFENSIVA PANEL ================= -->
+  <div class="streak-overlay" id="streakOverlay">
+    <div class="streak-panel">
+
+      <!-- Header -->
+      <div class="streak-panel-header">
+        <div>
+          <h2 class="streak-panel-title">Comece uma ofensiva</h2>
+          <p class="streak-panel-subtitle">Responda um bloco de questões por dia para começar sua sequência</p>
+        </div>
+        <button class="header-action-btn close-btn" id="closeStreakBtn" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Big Streak Number -->
+      <div class="streak-hero" id="streakHero">
+        <div class="streak-flame" id="streakFlame">🔥</div>
+        <div class="streak-count" id="streakCount">0</div>
+        <div class="streak-label">dias de ofensiva</div>
+      </div>
+
+      <!-- Weekly Days -->
+      <div class="streak-week" id="streakWeek">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Metrics Row -->
+      <div class="streak-metrics">
+        <div class="streak-metric">
+          <div class="streak-metric-value" id="metricStreak">0</div>
+          <div class="streak-metric-label">🔥 Streak atual</div>
+        </div>
+        <div class="streak-metric">
+          <div class="streak-metric-value" id="metricQuestions">0</div>
+          <div class="streak-metric-label">📊 Questões feitas</div>
+        </div>
+        <div class="streak-metric">
+          <div class="streak-metric-value" id="metricDays">0</div>
+          <div class="streak-metric-label">📅 Dias ativos</div>
+        </div>
+      </div>
+
+      <!-- Period Filter -->
+      <div class="streak-filter">
+        <button class="streak-filter-btn active" data-period="7">7 dias</button>
+        <button class="streak-filter-btn" data-period="15">15 dias</button>
+        <button class="streak-filter-btn" data-period="30">30 dias</button>
+        <button class="streak-filter-btn" data-period="90">90 dias</button>
+      </div>
+
+      <!-- Activity Chart -->
+      <div class="streak-chart" id="streakChart">
+        <!-- Generated by JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= ANÁLISES PANEL ================= -->
+  <div class="streak-overlay" id="analyticsOverlay">
+    <div class="streak-panel analytics-panel">
+      <div class="streak-panel-header">
+        <div>
+          <h2 class="streak-panel-title">Análises de Desempenho</h2>
+          <p class="streak-panel-subtitle">Acompanhe sua evolução em acertos, erros e volume de questões</p>
+        </div>
+        <button class="header-action-btn close-btn" id="closeAnalyticsBtn" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Respondidas</div><div class="kpi-value" id="kpiTotal">0</div><div class="kpi-trend" id="kpiTotalTrend"></div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Acertos</div><div class="kpi-value" id="kpiHits">0</div><div class="kpi-trend" id="kpiHitsTrend"></div></div>
+        <div class="kpi-card err"><div class="kpi-label">Erros</div><div class="kpi-value" id="kpiMiss">0</div><div class="kpi-trend" id="kpiMissTrend"></div></div>
+        <div class="kpi-card"><div class="kpi-label">Taxa de acerto</div><div class="kpi-value" id="kpiHitRate">0%</div><div class="kpi-bar"><div class="kpi-bar-fill ok" id="kpiHitBar"></div></div></div>
+        <div class="kpi-card"><div class="kpi-label">Taxa de erro</div><div class="kpi-value" id="kpiMissRate">0%</div><div class="kpi-bar"><div class="kpi-bar-fill err" id="kpiMissBar"></div></div></div>
+      </div>
+
+      <!-- Chart: daily -->
+      <div class="chart-block">
+        <div class="chart-header">
+          <h3 class="chart-title">Desempenho diário</h3>
+          <div class="chart-legend">
+            <span><i class="dot ok"></i>Acertos</span>
+            <span><i class="dot err"></i>Erros</span>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartDaily"></div>
+      </div>
+
+      <!-- Chart: monthly -->
+      <div class="chart-block">
+        <div class="chart-header">
+          <h3 class="chart-title">Consolidado mensal</h3>
+          <div class="chart-legend">
+            <span><i class="dot ok"></i>Acertos</span>
+            <span><i class="dot err"></i>Erros</span>
+          </div>
+        </div>
+        <div class="chart-canvas" id="chartMonthly"></div>
+      </div>
+
+      <div class="analytics-actions">
+        <button class="btn-nav" id="resetAnalyticsBtn">Limpar histórico</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="questoes.js"></script>
+  <script src="taxonomy.js"></script>
+  <script src="script.js"></script>
+  <script src="streak.js"></script>
+  <script src="analytics.js"></script>
+
+  <!-- ================= SIMULADOS — LISTA ================= -->
+  <div class="streak-overlay" id="simListOverlay">
+    <div class="streak-panel sim-panel">
+      <div class="streak-panel-header">
+        <div>
+          <h2 class="streak-panel-title">Simulados</h2>
+          <p class="streak-panel-subtitle">Provas completas organizadas por instituição e ano</p>
+        </div>
+        <button class="header-action-btn close-btn" id="closeSimListBtn" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sim-list" id="simList"></div>
+    </div>
+  </div>
+
+  <!-- ================= SIMULADO RUNNER (FULL SCREEN) ================= -->
+  <div class="question-overlay" id="simRunOverlay">
+    <div class="question-header">
+      <div class="question-header-left">
+        <span class="question-header-title" id="simRunTitle">Simulado</span>
+        <span class="question-header-subtitle" id="simRunSubtitle">— questões</span>
+      </div>
+      <div class="sim-timer" id="simTimer">00:00:00</div>
+      <div class="question-header-right">
+        <button class="header-action-btn" id="simPauseBtn" aria-label="Pausar" title="Pausar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="header-action-btn close-btn" id="simAbortBtn" aria-label="Sair" title="Sair do simulado">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="question-progress-bar"><div class="question-progress-fill" id="simProgressFill" style="width:0%"></div></div>
+    <div class="question-content-area">
+      <div class="question-content-wrapper" id="simRunWrapper"></div>
+    </div>
+    <div class="question-footer">
+      <div class="question-counter" id="simCounter">Questão <strong>1</strong> de <strong>1</strong></div>
+      <div class="question-nav-group">
+        <button class="btn-nav" id="simPrevBtn">Anterior</button>
+        <button class="btn-nav next" id="simNextBtn">Próxima</button>
+        <button class="btn-nav next" id="simFinishBtn" style="display:none;background:#16a34a;border-color:#16a34a">Finalizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SIMULADO REPORT ================= -->
+  <div class="streak-overlay" id="simReportOverlay">
+    <div class="streak-panel sim-report-panel">
+      <div class="streak-panel-header">
+        <div>
+          <h2 class="streak-panel-title">Relatório do Simulado</h2>
+          <p class="streak-panel-subtitle" id="simReportSubtitle"></p>
+        </div>
+        <button class="header-action-btn close-btn" id="closeSimReportBtn" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="sim-report-grid" id="simReportGrid"></div>
+      <div class="sim-report-actions">
+        <button class="btn-nav" id="simReviewBtn">Revisar respostas</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="simulados.js"></script>
+</body>
+</html>
